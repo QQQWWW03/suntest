@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>职场阳光心态测评 · 三部分跳转</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e1f0fa 0%, #d4e9f7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 40px;
+            box-shadow: 0 25px 45px -10px rgba(0, 50, 70, 0.25), inset 0 1px 2px rgba(255,255,255,0.6);
+            padding: 30px 25px;
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: all 0.2s ease;
+        }
+
+        /* 三部分共用容器样式 */
+        .section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* 欢迎页 (第一部分) */
+        .welcome-icon {
+            font-size: 5rem;
+            line-height: 1.2;
+            margin: 10px 0 5px;
+            filter: drop-shadow(4px 8px 12px rgba(33, 113, 141, 0.2));
+        }
+
+        .welcome-title {
+            font-size: 2.4rem;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            color: #1a4c5e;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .welcome-description {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            padding: 18px 20px;
+            margin: 15px 0 25px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #115267;
+            border: 1px solid #b2d9ec;
+            line-height: 1.6;
+        }
+
+        .btn-start {
+            background: #1b6d84;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 15px 25px -10px #0a3b49;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #48a3c0;
+            width: fit-content;
+            margin: 15px 0 10px;
+        }
+
+        .btn-start:hover {
+            background: #135f74;
+            transform: translateY(-4px);
+            box-shadow: 0 22px 30px -12px #094351;
+        }
+
+        /* 测试页 (第二部分) */
+        .progress-tag {
+            background: #c9e3f0;
+            border-radius: 60px;
+            padding: 10px 18px;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #15556b;
+            font-weight: 500;
+            border: 1px solid #aad0e6;
+            backdrop-filter: blur(2px);
+        }
+
+        .progress-tag .count-badge {
+            background: white;
+            border-radius: 40px;
+            padding: 3px 12px;
+            font-weight: 600;
+            color: #0f4759;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        #questions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .question-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            border-radius: 28px;
+            padding: 20px 18px 16px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 6px 14px rgba(97, 138, 161, 0.08);
+            transition: 0.15s;
+        }
+
+        .question-item:hover {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: #c7e3f1;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 520;
+            line-height: 1.4;
+            color: #134454;
+            margin-bottom: 16px;
+            padding-right: 5px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-top: 5px;
+        }
+
+        .option-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f0f9ff;
+            border-radius: 30px;
+            padding: 10px 3px 7px 3px;
+            border: 1px solid #cfe2ed;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1d5e74;
+            line-height: 1.3;
+            text-align: center;
+            transition: all 0.1s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.02);
+        }
+
+        .option-label input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #aac7da;
+            border-radius: 50%;
+            margin-bottom: 5px;
+            transition: 0.1s;
+            background: white;
+            cursor: pointer;
+        }
+
+        .option-label input[type="radio"]:checked {
+            border-color: #1e7e9c;
+            background-color: #1e7e9c;
+            box-shadow: inset 0 0 0 4px white, 0 0 0 2px #9ac9df;
+        }
+
+        .option-label:active {
+            background: #d5ebf5;
+            transform: scale(0.97);
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 20px 15px; }
+            .welcome-title { font-size: 2rem; }
+            .options-grid { gap: 4px; }
+            .option-label { font-size: 0.7rem; padding: 8px 2px 5px; }
+            .option-label input[type="radio"] { width: 16px; height: 16px; }
+            .question-text { font-size: 1rem; }
+            .btn-start { font-size: 1.3rem; padding: 15px 30px; }
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 20px 0 25px;
+            justify-content: center;
+        }
+
+        .primary-btn, .secondary-btn {
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 550;
+            letter-spacing: 0.3px;
+            background: white;
+            box-shadow: 0 8px 18px -8px rgba(27, 68, 85, 0.3);
+            cursor: pointer;
+            transition: 0.15s;
+            flex: 0 1 auto;
+            min-width: 170px;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .primary-btn {
+            background: #1b6d84;
+            color: white;
+            border: 1px solid #48a3c0;
+        }
+
+        .primary-btn:hover {
+            background: #135f74;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 22px -12px #115267;
+        }
+
+        .secondary-btn {
+            background: #eaf4fb;
+            color: #14596e;
+            border: 1px solid #b5d3e6;
+        }
+
+        .secondary-btn:hover {
+            background: #dcecf7;
+            transform: translateY(-2px);
+        }
+
+        /* 结果页 (第三部分) */
+        .result-card {
+            background: #ffffffd6;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 25px 22px;
+            margin-top: 10px;
+            border: 1px solid #b7dbee;
+            box-shadow: 0 10px 22px -10px #2b6b81;
+            color: #103d4b;
+            width: 100%;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-score {
+            background: #124c60;
+            color: white;
+            border-radius: 60px;
+            padding: 8px 22px;
+            display: inline-block;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 12px 0 10px;
+            box-shadow: inset 0 -2px 0 #32809b;
+        }
+
+        .result-message {
+            font-size: 1.15rem;
+            line-height: 1.5;
+            margin: 18px 0 8px;
+            padding: 10px 0;
+            border-top: 2px solid #c2ddee;
+        }
+
+        .result-suggestion {
+            background: #e1f1f9;
+            border-radius: 30px;
+            padding: 18px;
+            font-size: 1rem;
+            border-left: 5px solid #31809b;
+            color: #064052;
+        }
+
+        .foot-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #487a8f;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- 第一部分：欢迎页（职场阳光心态测评） -->
+        <div id="welcome-section" class="section">
+            <div class="welcome-icon">☀️</div>
+            <div class="welcome-title">职场阳光心态测评</div>
+            <div class="welcome-description">
+                10道题，快速了解你的职场心理能量。<br>
+                根据第一反应选择，没有对错。
+            </div>
+            <button class="btn-start" id="startBtn">开始测评</button>
+            <div class="foot-note" style="margin-top: 30px;">—— 看见你的内在光芒 ——</div>
+        </div>
+
+        <!-- 第二部分：测试内容（10题） 初始隐藏 -->
+        <div id="test-section" class="section hidden">
+            <div class="progress-tag">
+                <span>📋 已完成</span>
+                <span class="count-badge" id="question-count">0</span>
+                <span>/ 10 题</span>
+            </div>
+
+            <div id="questions-container"></div>
+
+            <div class="button-group">
+                <button class="primary-btn" id="submitBtn">🔍 查看结果</button>
+            </div>
+        </div>
+
+        <!-- 第三部分：结果页 初始隐藏 -->
+        <div id="result-section" class="section hidden">
+            <div id="result-detail" class="result-card">
+                <!-- 动态填充结果内容 -->
+            </div>
+            <div class="button-group" style="margin-top: 20px;">
+                <button class="secondary-btn" id="restartBtn">🔄 重新测评</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ----- 题库 (10道正向计分题) -----
+            const questions = [
+                "1. 面对工作中的挑战，我通常能看到积极的一面。",
+                "2. 即使工作繁重，我也很少抱怨。",
+                "3. 与同事相处时，我倾向于信任他人。",
+                "4. 遇到挫折或批评，我能很快调整情绪。",
+                "5. 我对未来的职业发展持乐观态度。",
+                "6. 我经常主动鼓励或帮助身边的同事。",
+                "7. 工作中犯错时，我会想办法改进而不是自责。",
+                "8. 我能够平衡工作和生活，保持精力充沛。",
+                "9. 在团队会议或讨论中，我愿意分享正面想法。",
+                "10. 总体而言，我认为自己的职场心态很阳光。"
+            ];
+            const TOTAL = questions.length;
+
+            // DOM 元素
+            const welcomeSection = document.getElementById('welcome-section');
+            const testSection = document.getElementById('test-section');
+            const resultSection = document.getElementById('result-section');
+            const questionsContainer = document.getElementById('questions-container');
+            const countSpan = document.getElementById('question-count');
+            const startBtn = document.getElementById('startBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const restartBtn = document.getElementById('restartBtn');
+            const resultDetail = document.getElementById('result-detail');
+
+            // ----- 辅助函数 -----
+            function updateCountOnly() {
+                const checked = document.querySelectorAll('#questions-container input[type=radio]:checked').length;
+                countSpan.innerText = checked;
+            }
+
+            // 渲染所有题目 (无默认选中)
+            function renderQuestions() {
+                let htmlStr = '';
+                questions.forEach((q, idx) => {
+                    htmlStr += `
+                        <div class="question-item" data-index="${idx}">
+                            <div class="question-text">${q}</div>
+                            <div class="options-grid">
+                                <label class="option-label">
+                                    <input type="radio" name="q${idx}" value="5"> 完全同意
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="q${idx}" value="4"> 比较同意
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="q${idx}" value="3"> 中立
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="q${idx}" value="2"> 不太同意
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="q${idx}" value="1"> 完全不同意
+                                </label>
+                            </div>
+                        </div>
+                    `;
+                });
+                questionsContainer.innerHTML = htmlStr;
+                updateCountOnly(); // 初始化0
+            }
+
+            // 重置所有题目选中状态（通过重新渲染实现）
+            function resetTestQuestions() {
+                renderQuestions(); // 全新无选中
+            }
+
+            // 显示指定部分，隐藏其他
+            function showSection(section) {
+                welcomeSection.classList.add('hidden');
+                testSection.classList.add('hidden');
+                resultSection.classList.add('hidden');
+                if (section === 'welcome') {
+                    welcomeSection.classList.remove('hidden');
+                } else if (section === 'test') {
+                    testSection.classList.remove('hidden');
+                } else if (section === 'result') {
+                    resultSection.classList.remove('hidden');
+                }
+            }
+
+            // 计算并填充结果页
+            function fillResultAndShow() {
+                // 检查是否所有题目都已选
+                const checkedRadios = document.querySelectorAll('#questions-container input[type=radio]:checked');
+                if (checkedRadios.length !== TOTAL) {
+                    alert(`还差 ${TOTAL - checkedRadios.length} 题没选哟～ 完成所有题目才能看见阳光分析 ✨`);
+                    return false; // 不切换结果页
+                }
+
+                // 计算总分
+                let totalScore = 0;
+                for (let i = 0; i < TOTAL; i++) {
+                    const radios = document.getElementsByName(`q${i}`);
+                    let selectedValue = null;
+                    for (let radio of radios) {
+                        if (radio.checked) {
+                            selectedValue = radio.value;
+                            break;
+                        }
+                    }
+                    totalScore += parseInt(selectedValue, 10);
+                }
+
+                // 根据总分划分等级与评语
+                let level = '';
+                let suggestion = '';
+                let emoji = '';
+
+                if (totalScore >= 44) {
+                    level = '✨ 优秀阳光心态';
+                    emoji = '☀️☀️☀️';
+                    suggestion = '你是职场中的“小太阳”，不仅能自我激励，还能感染他人。请保持这份能量，同时注意照顾好自己，偶尔也要接纳自己的小情绪。';
+                } else if (totalScore >= 34) {
+                    level = '🌤️ 良好阳光心态';
+                    emoji = '⛅⛅';
+                    suggestion = '你大多时候能积极面对工作，心态较为成熟，偶尔会陷入情绪低谷，但能较快恢复。继续保持！每天可以记录三件好事，让阳光更持久。';
+                } else if (totalScore >= 24) {
+                    level = '⛅ 基础阳光心态';
+                    emoji = '🌈';
+                    suggestion = '你有时能保持乐观，但遇到挫折容易波动。可以加强自我肯定，练习正念或与正能量同事多交流，逐渐培养抗逆力。';
+                } else {
+                    level = '🌧️ 阳光待培养';
+                    emoji = '☔';
+                    suggestion = '你可能常常感到职场压力较大，容易看到事情的消极面。建议学习积极思维，关注小确幸，给自己放个短假，或者和信任的人聊聊。改变从一个小习惯开始。';
+                }
+
+                // 构建结果HTML
+                const resultHTML = `
+                    <div class="result-title">
+                        <span>${emoji}</span> ${level}
+                    </div>
+                    <div class="result-score">${totalScore} 分</div>
+                    <div class="result-message">
+                        总分范围 10~50，你的阳光指数 <strong>${totalScore}</strong> 分。
+                    </div>
+                    <div class="result-suggestion">
+                        ${suggestion}
+                    </div>
+                `;
+
+                resultDetail.innerHTML = resultHTML;
+                return true; // 成功计算，可以切换
+            }
+
+            // ----- 事件绑定 -----
+
+            // 1. 开始按钮：从欢迎页 -> 测试页，并重置题目（全新未选）
+            startBtn.addEventListener('click', function() {
+                resetTestQuestions();      // 重置题目（清空选择）
+                showSection('test');
+            });
+
+            // 2. 提交按钮：验证完成 -> 计算并跳转到结果页
+            submitBtn.addEventListener('click', function() {
+                const success = fillResultAndShow(); // 填充结果但还未显示结果页
+                if (success) {
+                    showSection('result');
+                }
+            });
+
+            // 3. 重新测评按钮：从结果页 -> 欢迎页
+            restartBtn.addEventListener('click', function() {
+                showSection('welcome');
+                // 可选：重置题目，但此时在欢迎页，下次开始时会自动重置，所以这里也可以不做。
+                // 但为了干净，我们也可以重置，但重置需要渲染题目，但题目容器是隐藏的，没关系。
+                // 不过重置应该发生在再次点击开始的时候，所以我们不必在这里重置。
+                // 为了确保下次开始一定是全新的，startBtn里已经调用了resetTestQuestions，所以这里无需额外操作。
+            });
+
+            // 4. 监听题目区域变化，实时更新计数（仅当测试页可见时）
+            questionsContainer.addEventListener('change', function(e) {
+                if (e.target && e.target.matches('input[type=radio]')) {
+                    updateCountOnly();
+                }
+            });
+
+            // 初始化：显示欢迎页，但不渲染题目（等开始再渲染）
+            showSection('welcome');
+            // 预渲染题目（但隐藏着），这样开始后直接显示，也可以等开始再渲染，这里选择开始再渲染以节省资源。
+            // 为了首次开始快速，可以预先渲染一次，但开始时会再次reset，所以无所谓。
+            // 我们直接在startBtn里渲染，所以初始不必渲染。
+            // 但为防止空容器，可以预先给个空，但不必要。
+        })();
+    </script>
+</body>
+</html>
